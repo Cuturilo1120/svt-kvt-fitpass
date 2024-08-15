@@ -2,17 +2,19 @@ package com.fitPass.demo.config;
 
 import com.fitPass.demo.service.UserService;
 import com.fitPass.demo.util.JwtUtil;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -25,18 +27,34 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        // Get the Authorization header from the request
         String authHeader = request.getHeader("Authorization");
 
+        // Check if the header contains a Bearer token
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-            String email = jwtUtil.extractUsername(token);
+            String token = authHeader.substring(7);  // Extract the token part
+            String email = jwtUtil.extractUsername(token);  // Extract the username from the token
 
-            if (email != null && jwtUtil.validateToken(token, email)) {
-                // Set the user details in the security context
-                // SecurityContextHolder.getContext().setAuthentication(authentication);
+            // If a valid username is extracted and the user is not already authenticated
+            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                // Load the user details using your custom service
+                UserDetails userDetails = userService.loadUserByUsername(email);
+
+                // Validate the token with the extracted email (username)
+                if (jwtUtil.validateToken(token, userDetails.getUsername())) {  // Pass userDetails.getUsername() instead of userDetails
+                    // Create authentication token
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails((jakarta.servlet.http.HttpServletRequest) request));
+
+                    // Set the authentication in the security context
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                }
             }
+
         }
 
+        // Continue with the filter chain
         filterChain.doFilter(request, response);
     }
 }
