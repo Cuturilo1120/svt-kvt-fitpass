@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
-public class UserSerivceImpl implements UserService {
+public class UserServiceImpl implements UserService {
 
     @Autowired
     UserRepository userRepository;
@@ -45,7 +45,6 @@ public class UserSerivceImpl implements UserService {
             return org.springframework.security.core.userdetails.User
                     .withUsername(user.getEmail())
                     .password(user.getPassword())
-                    .authorities("USER") // You can add roles/authorities here
                     .accountExpired(false)
                     .accountLocked(false)
                     .credentialsExpired(false)
@@ -55,6 +54,4 @@ public class UserSerivceImpl implements UserService {
             throw new UsernameNotFoundException("User not found with email: " + email);
         }
     }
-
-
 }
