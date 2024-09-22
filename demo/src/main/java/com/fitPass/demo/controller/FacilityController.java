@@ -1,31 +1,83 @@
 package com.fitPass.demo.controller;
 
 import com.fitPass.demo.model.dto.FacilityDTO;
+import com.fitPass.demo.model.entity.Facility;
 import com.fitPass.demo.service.FacilityService;
+import com.fitPass.demo.service.UserService;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
-@RequestMapping(value = "/api/facility")
+@RequestMapping("api/facilities")
 public class FacilityController {
 
     @Autowired
-    FacilityService facilityService;
+    private FacilityService facilityService;
 
-    @GetMapping("/list")
-    public List<FacilityDTO> getAllFacilities(){
-        return facilityService.getAllFacilities();
-    }
+    @Autowired
+    private UserService userService;
 
     @GetMapping("/{id}")
-    public FacilityDTO getFacilityById(@PathVariable Long id) {
-        return facilityService.getFacilityById(id);
+    public ResponseEntity<FacilityDTO> getOne(@PathVariable Long id){
+        Optional<Facility> facility= facilityService.findById(id);
+        if(!facility.isPresent()){
+            return new ResponseEntity<>(null, HttpStatus.NOT_ACCEPTABLE);
+        }
+        FacilityDTO facilityDTO = new FacilityDTO(facility.get());
+        return new ResponseEntity<>(facilityDTO,HttpStatus.ACCEPTED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<FacilityDTO>> getAll() {
+        List<FacilityDTO> facilities = facilityService.findAll();
+        if (facilities.isEmpty()) {
+            return ResponseEntity.ok().body(new ArrayList<>());
+        }
+        return ResponseEntity.ok().body(facilities);
+    }
+
+
+    @PostMapping("/add")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<FacilityDTO> createFacility(
+            @RequestBody @Validated FacilityDTO facilityDTO, HttpServletResponse response) {
+
+        Optional<Facility> facility = facilityService.findByAddress(facilityDTO.getAddress());
+        if (facility.isPresent()) {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
+        if (facilityDTO.getDisciplines() == null) {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
+        if (facilityDTO.getWorkDays() == null) {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
+
+        Facility createdFacility = facilityService.createFacility(facilityDTO);
+        FacilityDTO facilityDTO1 = new FacilityDTO(createdFacility);
+        return new ResponseEntity<>(facilityDTO1, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<FacilityDTO> updateFacility(@RequestBody @Validated FacilityDTO facilityDTO) {
+        Optional<Facility> facility = facilityService.findById(facilityDTO.getId());
+        if(!facility.isPresent()){
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
+
+
+        Facility createdFacility = facilityService.createFacility(facilityDTO);
+        FacilityDTO facilityDTO1 = new FacilityDTO(createdFacility);
+        return new ResponseEntity<>(facilityDTO1, HttpStatus.CREATED);
     }
 
 

@@ -1,6 +1,7 @@
 package com.fitPass.demo.controller;
 
 import com.fitPass.demo.model.dto.JwtAuthenticationRequest;
+import com.fitPass.demo.model.dto.PasswordChangeDTO;
 import com.fitPass.demo.model.dto.UserDTO;
 import com.fitPass.demo.model.dto.UserTokenState;
 import com.fitPass.demo.model.entity.Administrator;

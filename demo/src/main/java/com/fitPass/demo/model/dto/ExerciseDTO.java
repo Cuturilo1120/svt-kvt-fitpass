@@ -1,17 +1,27 @@
 package com.fitPass.demo.model.dto;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import com.fitPass.demo.model.entity.Exercise;
 
 import java.time.LocalDateTime;
 
-@Data
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class ExerciseDTO {
-    private Long userId;
+
+    private LocalDateTime fromDate;
+    private LocalDateTime untilDate;
     private Long facilityId;
-    private LocalDateTime from;
-    private LocalDateTime until;
+    private Long userId;
+
+    public ExerciseDTO(Exercise exercise){
+        this.fromDate = exercise.getFrom();
+        this.untilDate = exercise.getUntil();
+        this.facilityId = exercise.getAtFacility().getId();
+        this.userId = exercise.getWentBy().getId();
+    }
+
 }

@@ -1,5 +1,6 @@
 package com.fitPass.demo.service.implementation;
 
+import com.fitPass.demo.repository.FacilityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fitPass.demo.model.dto.*;

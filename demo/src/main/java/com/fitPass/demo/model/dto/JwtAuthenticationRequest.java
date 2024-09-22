@@ -2,7 +2,9 @@ package com.fitPass.demo.model.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+
 public class JwtAuthenticationRequest {
+
     @NotBlank
     private String email;
     @NotBlank
@@ -32,5 +34,5 @@ public class JwtAuthenticationRequest {
     public void setPassword(String password) {
         this.password = password;
     }
-}
 
+}

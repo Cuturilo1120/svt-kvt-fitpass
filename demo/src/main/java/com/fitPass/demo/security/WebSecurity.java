@@ -2,7 +2,7 @@ package com.fitPass.demo.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import sitpass.service.UserService;
+import com.fitPass.demo.service.UserService;
 
 @Component
 public class WebSecurity {

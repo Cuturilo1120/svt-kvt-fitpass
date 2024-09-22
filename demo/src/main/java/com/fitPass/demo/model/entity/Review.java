@@ -1,5 +1,6 @@
 package com.fitPass.demo.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -7,8 +8,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 @Getter
@@ -17,31 +16,38 @@ import java.util.Set;
 @AllArgsConstructor
 @Table(name = "reviews")
 public class Review {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @Column(nullable = false)
-    private Integer exercisesCount;
+    private Integer excerciseCount;
 
     @Column(nullable = false)
-    private Boolean hidden;
-
-    @OneToMany(mappedBy = "review", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Set<Comment> comments = new HashSet<>();
+    private boolean hidden;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "facility_id", referencedColumnName = "id")
-    private Facility facility;
+    @JoinColumn(name = "user_id" , referencedColumnName = "id")
+    @JsonBackReference
+    private User madeBy;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "comment_id" , referencedColumnName = "id")
+    @JsonBackReference
+    private Comment leftA;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", referencedColumnName = "id")
-    private User user;
+    @JoinColumn(name = "facility_id" , referencedColumnName = "id")
+    @JsonBackReference
+    private Facility belongsTo;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "rate_id", referencedColumnName = "id")
-    private Rate rate;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "rate_id" , referencedColumnName = "id")
+    @JsonBackReference
+    private Rate withRating;
+
 }

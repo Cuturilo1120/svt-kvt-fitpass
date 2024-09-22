@@ -1,6 +1,6 @@
 package com.fitPass.demo.model.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,9 +18,10 @@ import java.util.Set;
 @AllArgsConstructor
 @Table(name = "facilities")
 public class Facility {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false, unique = true)
     private String name;
@@ -43,28 +44,21 @@ public class Facility {
     @Column(nullable = false)
     private boolean active;
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "facility" , fetch = FetchType.LAZY , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "facility" , fetch = FetchType.EAGER , cascade = CascadeType.ALL)
     private Set<Manages> manages = new HashSet<Manages>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "atFacility" , fetch = FetchType.LAZY , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "atFacility" , fetch = FetchType.EAGER , cascade = CascadeType.ALL)
     private Set<Exercise> exercises = new HashSet<Exercise>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "facility" , fetch = FetchType.LAZY , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "facility" , fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     private Set<WorkDay> workDays = new HashSet<WorkDay>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "byFacility" , fetch = FetchType.LAZY , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "byFacility" , fetch = FetchType.EAGER , cascade = CascadeType.ALL)
     private Set<Discipline> disciplines = new HashSet<Discipline>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "belongsToFacility" , fetch = FetchType.LAZY , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "belongsToFacility" , fetch = FetchType.EAGER , cascade = CascadeType.ALL)
     private Set<Image> images = new HashSet<Image>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "facility", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "belongsTo" , fetch = FetchType.EAGER , cascade = CascadeType.ALL)
     private Set<Review> reviews = new HashSet<Review>();
 }
-

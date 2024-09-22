@@ -5,17 +5,19 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.fitPass.demo.model.dto.RateDTO;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "rates")
+@Table(name = "ratings")
 public class Rate {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false)
     private Integer equipment;
@@ -24,11 +26,17 @@ public class Rate {
     private Integer staff;
 
     @Column(nullable = false)
-    private Integer hygiene;
+    private Integer hygene;
 
     @Column(nullable = false)
     private Integer space;
 
-    @OneToOne(mappedBy = "rate", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Review review;
+    public Rate(RateDTO rateDTO) {
+        this.id = rateDTO.getId();
+        this.equipment = rateDTO.getEquipment();
+        this.staff = rateDTO.getStaff();
+        this.hygene = rateDTO.getHygene();
+        this.space = rateDTO.getSpace();
+    }
+
 }

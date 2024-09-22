@@ -15,6 +15,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Table(name = "account_requests")
 public class AccountRequest {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -35,7 +36,7 @@ public class AccountRequest {
     @Enumerated(EnumType.STRING)
     private RequestStatus status;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String rejectionReason;
 
 }

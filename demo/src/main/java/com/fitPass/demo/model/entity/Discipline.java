@@ -1,6 +1,5 @@
 package com.fitPass.demo.model.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,16 +13,16 @@ import lombok.Setter;
 @AllArgsConstructor
 @Table(name = "disciplines")
 public class Discipline {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false)
     private String name;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "facility_id", referencedColumnName = "id")
-    @JsonIgnore
+    @JoinColumn(name = "facility_id" , referencedColumnName = "id")
     private Facility byFacility;
 
 }

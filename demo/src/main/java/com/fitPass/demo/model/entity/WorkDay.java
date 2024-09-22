@@ -1,6 +1,5 @@
 package com.fitPass.demo.model.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,25 +16,26 @@ import java.time.LocalTime;
 @AllArgsConstructor
 @Table(name = "work_days")
 public class WorkDay {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false)
     private LocalDate validFrom;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    private DayOfWeek day;
+    private DayOfWeek dayOfWeek;
 
-    @Column(name="fromTime", nullable = false)
+    @Column(name = "fromTime", nullable = false)
     private LocalTime from;
 
-    @Column(name="untilTime", nullable = false)
+    @Column(name = "untilTime", nullable = false)
     private LocalTime until;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "facility_id", referencedColumnName = "id")
-    @JsonIgnore
     private Facility facility;
+
 }

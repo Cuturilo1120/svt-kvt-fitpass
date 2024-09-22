@@ -1,23 +1,63 @@
 package com.fitPass.demo.model.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.fitPass.demo.model.entity.Facility;
 
-import java.util.List;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class FacilityDTO {
-    private long id;
-    private String name;
-    private String city;
-    private String address;
+
+    private Long id;
+    private String facilityName;
     private String description;
-    private double totalRating;
-    private List<String> disciplines;
-    private List<WorkDayDTO> workDays;
+    private LocalDate createdAt;
+    private String address;
+    private String city;
+    private Double totalRating;
+    private boolean active;
+    private
+    Set<DisciplineDTO> disciplines = new HashSet<>();
+    private Set<WorkDayDTO> workDays = new HashSet<>();
+    private Set<ImageDTO> images = new HashSet<>();
+    private Set<ReviewDTO> reviews = new HashSet<>();
+    private Set<ExerciseDTO> exercises = new HashSet<>();
+    private Set<ManagesDTO> manages = new HashSet<>();
+
+    public FacilityDTO(Facility createdFacility){
+        this.id = createdFacility.getId();
+        this.facilityName = createdFacility.getName();
+        this.description = createdFacility.getDescription();
+        this.createdAt = createdFacility.getCreatedAt();
+        this.address = createdFacility.getAddress();
+        this.city = createdFacility.getCity();
+        this.totalRating = createdFacility.getTotalRating();
+        this.active = createdFacility.isActive();
+        this.disciplines = createdFacility.getDisciplines().stream()
+                .map(DisciplineDTO::new)
+                .collect(Collectors.toSet());
+        this.workDays = createdFacility.getWorkDays().stream()
+                .map(WorkDayDTO::new)
+                .collect(Collectors.toSet());
+        this.images = createdFacility.getImages().stream()
+                .map(ImageDTO::new)
+                .collect(Collectors.toSet());
+        this.reviews = createdFacility.getReviews().stream()
+                .map(ReviewDTO::new)
+                .collect(Collectors.toSet());
+        this.exercises = createdFacility.getExercises().stream()
+                .map(ExerciseDTO::new)
+                .collect(Collectors.toSet());
+        this.manages = createdFacility.getManages().stream()
+                .map(ManagesDTO::new)
+                .collect(Collectors.toSet());
+    }
+
 }

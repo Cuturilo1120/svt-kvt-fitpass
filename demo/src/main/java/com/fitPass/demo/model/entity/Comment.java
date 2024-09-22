@@ -1,13 +1,14 @@
 package com.fitPass.demo.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.fitPass.demo.model.dto.CommentDTO;
 
 import java.time.LocalDateTime;
-import java.util.Set;
 
 @Entity
 @Getter
@@ -16,9 +17,10 @@ import java.util.Set;
 @AllArgsConstructor
 @Table(name = "comments")
 public class Comment {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(nullable = false)
     private String text;
@@ -26,18 +28,20 @@ public class Comment {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "review_id", referencedColumnName = "id")
-    private Review review;
-
-    @ManyToOne(fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id", referencedColumnName = "id")
-    private User user;
+    @JsonBackReference
+    private User belongsTo;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "parent_comment_id", referencedColumnName = "id")
-    private Comment parentComment;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "comment_id", referencedColumnName = "id")
+    private Comment repliesTo;
 
-    @OneToMany(mappedBy = "parentComment", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Set<Comment> replies;
+    public Comment(CommentDTO commentDTO) {
+        this.id = commentDTO.getId();
+        this.text = commentDTO.getText();
+        this.createdAt = commentDTO.getCreatedAt();
+        this.belongsTo = new User(commentDTO.getUser());
+        this.repliesTo = commentDTO.getComment() != null ? new Comment(commentDTO.getComment()) : null;
+    }
 }
