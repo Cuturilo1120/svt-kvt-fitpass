@@ -6,7 +6,7 @@ import com.fitPass.demo.model.dto.UserTokenState;
 import com.fitPass.demo.model.entity.Administrator;
 import com.fitPass.demo.model.entity.User;
 import com.fitPass.demo.security.TokenUtils;
-import com.fitPass.demo.service.Impl.UserServiceImpl;
+import com.fitPass.demo.service.implementation.UserServiceImpl;
 import com.fitPass.demo.service.UserService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
