@@ -2,6 +2,8 @@ package com.fitPass.demo.config;
 
 import com.fitPass.demo.service.UserService;
 import com.fitPass.demo.util.JwtUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -10,8 +12,9 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
-
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final Logger logger = LoggerFactory.getLogger(JwtAuthenticationFilter.class);
 
     @Autowired
     private JwtUtil jwtUtil;
@@ -41,17 +44,24 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 UserDetails userDetails = userService.loadUserByUsername(email);
 
                 // Validate the token with the extracted email (username)
-                if (jwtUtil.validateToken(token, userDetails.getUsername())) {  // Pass userDetails.getUsername() instead of userDetails
+                if (jwtUtil.validateToken(token, userDetails.getUsername())) {
                     // Create authentication token
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails((jakarta.servlet.http.HttpServletRequest) request));
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                     // Set the authentication in the security context
                     SecurityContextHolder.getContext().setAuthentication(authentication);
+                } else {
+                    logger.warn("Invalid token for user: {}", email);
                 }
+            } else {
+                logger.warn("Authentication attempted without valid email: {}", email);
             }
+        } else {
+            logger.warn("Authorization header is missing or does not start with Bearer");
         }
+
         // Continue with the filter chain
         filterChain.doFilter(request, response);
     }
