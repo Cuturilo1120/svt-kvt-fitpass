@@ -3,7 +3,6 @@ package com.fitPass.demo.service.Impl;
 import com.fitPass.demo.model.entity.User;
 import com.fitPass.demo.repository.UserRepository;
 import com.fitPass.demo.service.UserService;
-import com.fitPass.demo.util.JwtUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
