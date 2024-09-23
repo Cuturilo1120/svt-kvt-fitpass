@@ -9,6 +9,7 @@ import com.fitPass.demo.service.FacilityService;
 import com.fitPass.demo.service.ReviewService;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -35,6 +36,11 @@ public class ReviewServiceImpl implements ReviewService {
             review.setBelongsTo(facility.get());
         }
         return reviewRepository.save(review);
+    }
+
+    @Override
+    public List<Review> findAll() {
+        return reviewRepository.findAll();
     }
 
 }

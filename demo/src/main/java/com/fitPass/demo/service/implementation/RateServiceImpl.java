@@ -7,6 +7,7 @@ import com.fitPass.demo.model.entity.Rate;
 import com.fitPass.demo.repository.RateRepository;
 import com.fitPass.demo.service.RateService;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -14,6 +15,11 @@ public class RateServiceImpl implements RateService {
 
     @Autowired
     RateRepository rateRepository;
+
+    @Override
+    public List<Rate> findAll() {
+        return rateRepository.findAll();
+    }
     @Override
     public Optional<Rate> findById(Long id) {
         return rateRepository.findById(id);

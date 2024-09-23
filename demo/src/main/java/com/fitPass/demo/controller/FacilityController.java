@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("api/facilities")
@@ -37,13 +38,28 @@ public class FacilityController {
     }
 
     @GetMapping
-    public ResponseEntity<List<FacilityDTO>> getAll() {
-        List<FacilityDTO> facilities = facilityService.findAll();
+    public ResponseEntity<List<FacilityDTO>> getAll(
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) String discipline,
+            @RequestParam(required = false) Float minRating,
+            @RequestParam(required = false) Float maxRating) {
+
+        List<FacilityDTO> facilities = facilityService.findAll(); // Fetch all facilities first
+
+        // Apply filters here based on parameters
+        facilities = facilities.stream()
+                .filter(facility -> (city == null || facility.getCity().toLowerCase().contains(city.toLowerCase())))
+                .filter(facility -> (discipline == null || facility.getDisciplines().stream().anyMatch(d -> d.getName().toLowerCase().contains(discipline.toLowerCase()))))
+                .filter(facility -> (minRating == null || facility.getTotalRating() >= minRating))
+                .filter(facility -> (maxRating == null || facility.getTotalRating() <= maxRating))
+                .collect(Collectors.toList());
+
         if (facilities.isEmpty()) {
             return ResponseEntity.ok().body(new ArrayList<>());
         }
         return ResponseEntity.ok().body(facilities);
     }
+
 
 
     @PostMapping("/add")
