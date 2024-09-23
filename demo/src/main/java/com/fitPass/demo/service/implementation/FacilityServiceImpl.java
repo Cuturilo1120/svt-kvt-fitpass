@@ -77,6 +77,7 @@ public class FacilityServiceImpl implements FacilityService {
         facility.setAddress(facilityDTO.getAddress());
         facility.setCreatedAt(LocalDate.now());
         facility.setCity(facilityDTO.getCity());
+        facility.setActive(true);
 
 
         if(facilityDTO.getDisciplines() != null){

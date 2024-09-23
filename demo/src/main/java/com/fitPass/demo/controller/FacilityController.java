@@ -80,5 +80,16 @@ public class FacilityController {
         return new ResponseEntity<>(facilityDTO1, HttpStatus.CREATED);
     }
 
+    @PostMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<FacilityDTO> deleteFacility(@RequestBody @Validated FacilityDTO facilityDTO) {
+        Optional<Facility> facility = facilityService.findById(facilityDTO.getId());
+        if(!facility.isPresent()){
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
+        facilityService.deleteById(facilityDTO.getId());
+        return new ResponseEntity<>(facilityDTO, HttpStatus.OK);
+    }
+
 
 }
