@@ -4,8 +4,8 @@ USE fitpass_db;
 
 INSERT INTO users (type, address, birthday, city, created_at, email, name, password, phone_number, surname, zip_code, image_id)
 VALUES
-    ('USER', '123 Main Street', '1990-05-15', 'San Francisco', '2023-01-15', 'user@example.com', 'John', '$2a$10$5K84Bw.mT.86vfEvPPGRnOTE6HktEnqR2//QRfFPNiWpcHa2N5XkW', '123-456-7890', 'Doe', '94102', null),
-    ('ADMIN', '456 Elm Street', '1985-10-25', 'New York', '2023-01-20', 'admin@example.com', 'Jane', '$2a$10$B1j3XdyHm34CdXqNZKdeuewKeqat0YZJo9pBPhyI1vVxl7lMUbcKy', '987-654-3210', 'Smith', '10001', null);
+    ('USER', '123 Main Street', '1990-05-15', 'San Francisco', '2023-01-15', 'user@example.com', 'John', '$2a$12$Erd2V8nWIpwtSh9XzGxB6euJ.nAblKHlcmcvCL9kVO86AsxOkB8A6', '123-456-7890', 'Doe', '94102', null),
+    ('ADMIN', '456 Elm Street', '1985-10-25', 'New York', '2023-01-20', 'admin@example.com', 'Jane', '$2a$12$X78K6YctrBBBvKNDJME4KeA1AmFAbh7qkoPM.FnV/PTS1.Vf4nVDq', '987-654-3210', 'Smith', '10001', null);
 
 
 INSERT INTO facilities (active, address, city, created_at, description, name, total_rating)

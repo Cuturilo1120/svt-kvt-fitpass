@@ -11,3 +11,4 @@ public class FitPassApplication {
 		SpringApplication.run(FitPassApplication.class, args);
 	}
 }
+    
